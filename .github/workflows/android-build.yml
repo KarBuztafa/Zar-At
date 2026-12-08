@@ -26,8 +26,14 @@ jobs:
 
       - name: Accept licenses and install Android 36.1 SDK
         run: |
-          yes | sdkmanager --licenses > /dev/null 2>&1 || true
-          sdkmanager "platforms;android-36.1" "build-tools;36.0.0" "platform-tools"
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER="$(command -v sdkmanager || find "$SDK_ROOT" -name sdkmanager -type f 2>/dev/null | head -n 1)"
+          if [ -n "$SDKMANAGER" ]; then
+            yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses > /dev/null 2>&1 || true
+            "$SDKMANAGER" --sdk_root="$SDK_ROOT" "platforms;android-36.1" "build-tools;36.0.0" "platform-tools"
+          else
+            echo "sdkmanager not found, relying on preinstalled SDK"
+          fi
 
       - name: Prepare debug keystore
         run: |
@@ -40,14 +46,27 @@ jobs:
               -dname "CN=Android Debug,O=Android,C=US"
           fi
 
-      - name: Setup Gradle 9.3.1
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.3.1'
 
-      - name: Build Debug APK and run unit tests
+      - name: Build Debug APK
         run: |
-          gradle assembleDebug testDebugUnitTest --no-daemon --stacktrace -Dorg.gradle.jvmargs="-Xmx2560m -Dfile.encoding=UTF-8"
+          if [ -f ./gradlew ]; then
+            chmod +x ./gradlew
+            ./gradlew assembleDebug --no-daemon --stacktrace -Dorg.gradle.jvmargs="-Xmx2560m -Dfile.encoding=UTF-8"
+          else
+            gradle assembleDebug --no-daemon --stacktrace -Dorg.gradle.jvmargs="-Xmx2560m -Dfile.encoding=UTF-8"
+          fi
+
+      - name: Run Unit Tests
+        run: |
+          if [ -f ./gradlew ]; then
+            ./gradlew testDebugUnitTest --no-daemon --stacktrace -Dorg.gradle.jvmargs="-Xmx2560m -Dfile.encoding=UTF-8"
+          else
+            gradle testDebugUnitTest --no-daemon --stacktrace -Dorg.gradle.jvmargs="-Xmx2560m -Dfile.encoding=UTF-8"
+          fi
 
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
