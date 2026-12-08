@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Zar At</string>
+    <string name="roll_dice">Zar At</string>
+    <string name="hold_to_shake">Basılı Tut: Çalkala</string>
+    <string name="total_label">TOPLAM</string>
+    <string name="sound_on">Ses Açık</string>
+    <string name="sound_off">Ses Kapalı</string>
+    <string name="haptics_on">Titreşim Açık</string>
+    <string name="haptics_off">Titreşim Kapalı</string>
+    <string name="shake_on">Sallayarak Atış Açık</string>
+    <string name="shake_off">Sallayarak Atış Kapalı</string>
+    <string name="history_title">Atış Geçmişi ve İstatistik</string>
+    <string name="clear_history">Temizle</string>
+    <string name="no_rolls_yet">Henüz zar atılmadı</string>
+    <string name="tap_or_swipe_hint">Atmak için dokunun, kaydırın veya telefonu sallayın</string>
+</resources>

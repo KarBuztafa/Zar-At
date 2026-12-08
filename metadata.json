@@ -1,0 +1,6 @@
+{
+  "name": "Zar At",
+  "description": "Gelişmiş 3B fiziksel zar animasyonları, çarpışma efektleri ve stüdyo kalitesinde sentezlenmiş ses efektleri sunan çevrimdışı zar atma uygulaması.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
